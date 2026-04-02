@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H_WHZ</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+
+html,body{
+overflow:hidden;
+height:100%;
+touch-action:none;
+}
+
+.page{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+overflow:hidden;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+.bg{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background-size:cover;
+background-position:center;
+z-index:-2;
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+z-index:-1;
+}
+
+#intro .bg{background-image:url("intro.jpg");}
+#main .bg{background-image:url("background.jpg");}
+
+.start-btn{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-weight:bold;
+cursor:pointer;
+z-index:20;
+}
+
+.container{text-align:center;color:white;z-index:20}
+
+.avatar{
+width:110px;
+height:110px;
+border-radius:50%;
+border:3px solid white;
+margin-bottom:15px;
+object-fit:cover;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 10px white}
+to{box-shadow:0 0 30px pink}
+}
+
+.link{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+text-decoration:none;
+color:white;
+background:rgba(255,255,255,.1);
+padding:12px;
+margin:8px 0;
+border-radius:12px;
+}
+
+.icon{width:20px}
+
+/* 💗 TIM */
+.heart{
+position:absolute;
+font-size:18px;
+pointer-events:none;
+animation:fade 1s forwards;
+}
+
+@keyframes fade{
+to{transform:translateY(-60px);opacity:0}
+}
+
+/* 💝 TIM BAY */
+.float-heart{
+position:absolute;
+bottom:-30px;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-110vh);opacity:0}
+}
+
+/* ⭐ SAO */
+.star{
+position:absolute;
+font-size:22px;
+color:yellow;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="page">
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<h1 style="z-index:20;color:white">Welcome 💖</h1>
+<button class="start-btn" onclick="start()">Start</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="page hidden">
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="container">
+
+<img src="avatar.jpg" class="avatar">
+<h2>H_WHZ</h2>
+
+<a class="link" href="https://m.me/huanbao.phamle" target="_blank">
+<img src="messenger.png" class="icon">Messenger
+</a>
+
+<a class="link" href="https://www.instagram.com/h_wzh_" target="_blank">
+<img src="instagram.png" class="icon">Instagram
+</a>
+
+<a class="link" href="https://locket.cam/hunbo19" target="_blank">
+<img src="locket.png" class="icon">Locket
+</a>
+
+<a class="link" href="https://www.facebook.com/share/1EAmNujV6c/" target="_blank">
+<img src="facebook.png" class="icon">Facebook
+</a>
+
+<a class="link" href="https://zalo.me/0346567887" target="_blank">
+<img src="zalo.png" class="icon">Zalo
+</a>
+
+<a class="link" href="https://www.tiktok.com/@dp1mm?_r=1&_t=ZS-95BmhEGW08O" target="_blank">
+<img src="tiktok.png" class="icon">TikTok
+</a>
+
+<a class="link" href="https://www.threads.com/@h_wzh_" target="_blank">
+<img src="threads.png" class="icon">Threads
+</a>
+
+<a class="link" href="https://ffshare.garena.com/?region=VN&lang=vn" target="_blank">
+<img src="freefire.png" class="icon">Free Fire
+</a>
+
+</div>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+function start(){
+document.getElementById("intro").classList.add("hidden");
+document.getElementById("main").classList.remove("hidden");
+document.getElementById("music").play().catch(()=>{});
+}
+
+/* 💗 VUỐT */
+let touching=false;
+
+document.addEventListener("touchstart",()=>touching=true);
+document.addEventListener("touchend",()=>touching=false);
+
+document.addEventListener("touchmove",e=>{
+if(!touching) return;
+let t=e.touches[0];
+spawnHeart(t.clientX,t.clientY);
+});
+
+function spawnHeart(x,y){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=x+"px";
+h.style.top=y+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+}
+
+/* 💝 TIM BAY */
+let icons=["💝","💖","💗","💓","💞","💕","❣️","💟","❤️‍🔥","❤️‍🩹","❤","💌"];
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="float-heart";
+
+h.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(16+Math.random()*20)+"px";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},400);
+
+/* ⭐ SAO */
+let stars=[];
+
+for(let i=0;i<2;i++){
+let s=document.createElement("div");
+s.className="star";
+s.innerHTML="⭐";
+
+s.x=Math.random()*window.innerWidth;
+s.y=Math.random()*window.innerHeight;
+
+s.vx=2+Math.random()*2;
+s.vy=2+Math.random()*2;
+
+document.body.appendChild(s);
+stars.push(s);
+}
+
+function animateStars(){
+stars.forEach(s=>{
+s.x+=s.vx;
+s.y+=s.vy;
+
+if(s.x<=0||s.x>=window.innerWidth) s.vx*=-1;
+if(s.y<=0||s.y>=window.innerHeight) s.vy*=-1;
+
+s.style.left=s.x+"px";
+s.style.top=s.y+"px";
+});
+requestAnimationFrame(animateStars);
+}
+animateStars();
+
+document.addEventListener("touchmove", function(e){
+e.preventDefault();
+}, { passive:false });
+</script>
+
+</body>
+</html>
